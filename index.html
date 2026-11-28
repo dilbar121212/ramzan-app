@@ -670,6 +670,7 @@ tr.today td{background:#fdf6d8; font-weight:800}
       <button class="btn ghost" id="permBtn" data-i18n="enableNotif">نوٹیفکیشن اجازت دیں</button>
     </div>
     <div class="sub mt8" id="permStatus"></div>
+    <div class="sub mt8" id="azanNativeNote"></div>
   </div>
 </section>
 
@@ -739,8 +740,10 @@ tr.today td{background:#fdf6d8; font-weight:800}
     </div>
     <div class="btnrow" style="justify-content:center">
       <button class="btn" id="compassBtn" data-i18n="liveCompass">لائیو کمپاس چلائیں</button>
+      <button class="btn gold" id="nativeCompassBtn" style="display:none">📱 نیٹو کمپاس کھولیں</button>
     </div>
     <div class="sub" style="text-align:center" id="compassStatus"></div>
+    <div class="sub" style="text-align:center" id="nativeCompassNote"></div>
     <div class="note" data-i18n="qiblaNote">فون کو ہموار سطح پر رکھیں اور آہستہ سے گھمائیں۔ دھات کی چیزوں سے دور رہیں۔</div>
   </div>
 </section>
@@ -1893,9 +1896,68 @@ function renderPrayerList(ctx){
   });
   $all("#prayerList input[data-rem]").forEach(function(inp){
     inp.addEventListener("change",function(){
-      S.reminders[inp.getAttribute("data-rem")]=inp.checked; saveState();
+      var k=inp.getAttribute("data-rem");
+      S.reminders[k]=inp.checked; saveState();
+      syncNativeAzanAlarm(k,inp.checked);
     });
   });
+  syncAllNativeAzanAlarms();
+}
+/* ================= NATIVE BRIDGE (Android app v1.1) ================= */
+/* The Android app exposes window.RamzanNative: real Azan alarms
+   (AlarmManager + notification), the native Qibla compass and the
+   home-screen widget. In a desktop browser the bridge is absent:
+   every call below is a graceful no-op and the page keeps its
+   in-page reminders and web live compass. */
+function nativeBridge(){ return (typeof window!=="undefined"&&window.RamzanNative)?window.RamzanNative:null; }
+function syncNativeAzanAlarm(k,enabled){
+  var b=nativeBridge(); if(!b)return;
+  try{
+    if(enabled){
+      var ev=nextEvent(dayCtx(),k);
+      b.setAzanAlarm(k,ev.ts,PRAYER_NAMES[k][S.lang],true);
+    }else{
+      b.setAzanAlarm(k,0,PRAYER_NAMES[k][S.lang],false);
+    }
+  }catch(e){}
+}
+var azanSyncSig="";
+function syncAllNativeAzanAlarms(){
+  var b=nativeBridge(); if(!b)return;
+  var d=cityLocalDate(curLoc());
+  var sig=S.cityId+"|"+(S.gps?S.gps.lat+","+S.gps.lng:"")+"|"+curMethod()+"|"+S.asr+"|"+d.y+"-"+d.m+"-"+d.d+"|"+JSON.stringify(S.reminders);
+  if(sig===azanSyncSig)return;
+  azanSyncSig=sig;
+  ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(k){
+    if(S.reminders[k]) syncNativeAzanAlarm(k,true);
+  });
+}
+function updateAzanNativeNote(){
+  var el=$("#azanNativeNote"); if(!el)return;
+  var b=nativeBridge();
+  var en=(S.lang==="en");
+  if(!b){
+    el.textContent=en?"Azan alarms with sound + notification are available in the Android app.":"اذان کا الارم (آواز + نوٹیفکیشن) Android ایپ میں ملے گا۔";
+    return;
+  }
+  try{
+    var msg=en?"Android app: native Azan alarms are on — you will get a notification even when the app is closed.":"Android ایپ: نیٹو اذان الارم آن ہے — ایپ بند ہو تب بھی نوٹیفکیشن ملے گی۔";
+    if(!b.hasNotificationPermission()) msg+=" "+(en?"Notification permission is off — tap 'Allow notifications'.":"نوٹیفکیشن کی اجازت بند ہے — 'نوٹیفکیشن اجازت دیں' دبائیں۔");
+    if(!b.canScheduleExactAlarms()) msg+=" "+(en?"Exact alarms are off — allow them in settings.":"عین وقت کا الارم بند ہے — سیٹنگز سے اجازت دیں۔");
+    el.textContent=msg;
+  }catch(e){ el.textContent=""; }
+}
+var lastWidgetMinute=-1;
+function maybeUpdateWidget(){
+  var b=nativeBridge(); if(!b)return;
+  var now=new Date();
+  var minute=now.getHours()*60+now.getMinutes();
+  if(minute===lastWidgetMinute)return;
+  lastWidgetMinute=minute;
+  try{
+    var ctx=dayCtx(); var np=nextPrayerInfo(ctx);
+    b.updateWidget(PRAYER_NAMES[np.key][S.lang],fmtTime(ctx.times[np.key]),cdStr(np.ts-Date.now()));
+  }catch(e){}
 }
 function renderMethodSel(){
   var sel=$("#methodSel"); sel.innerHTML="";
@@ -1960,6 +2022,18 @@ function renderQibla(){
   $("#dialGroup").setAttribute("transform","rotate("+(-h)+" 130 130)");
   $("#needleG").setAttribute("transform","rotate("+b+" 130 130)");
   $("#compassStatus").textContent=compassOn?t("compassOn"):t("compassOff");
+  // Native compass button (Android app only, sensor required).
+  var nb=$("#nativeCompassBtn"), nn=$("#nativeCompassNote");
+  if(nb){
+    var b=nativeBridge();
+    if(!b){ nb.style.display="none"; if(nn)nn.textContent=""; }
+    else{
+      try{
+        if(b.hasCompassSensor()){ nb.style.display=""; if(nn)nn.textContent=""; }
+        else{ nb.style.display="none"; if(nn)nn.textContent=(S.lang==="en"?"This phone has no compass sensor.":"اس فون میں کمپاس سینسر نہیں ہے۔"); }
+      }catch(e){ nb.style.display="none"; }
+    }
+  }
 }
 function onOrientation(e){
   var h=null;
@@ -2956,8 +3030,13 @@ function checkReminders(ctx){
 }
 function updatePermStatus(){
   var el=$("#permStatus"); if(!el)return;
-  if(!("Notification" in window)){el.textContent=t("notifBlocked");return;}
-  el.textContent="Notification: "+Notification.permission;
+  var b=nativeBridge();
+  if(b){
+    try{ el.textContent="Notification: "+(b.hasNotificationPermission()?"granted":"denied"); }
+    catch(e){ el.textContent=""; }
+  }else if(!("Notification" in window)){el.textContent=t("notifBlocked");}
+  else{el.textContent="Notification: "+Notification.permission;}
+  updateAzanNativeNote();
 }
 function tick(){
   var ctx=dayCtx();
@@ -2973,6 +3052,7 @@ function tick(){
     $("#iftarCd").textContent=cdStr(it.ts-Date.now());
   }
   checkReminders(ctx);
+  maybeUpdateWidget();
 }
 /* ================= INIT ================= */
 function init(){
@@ -3022,6 +3102,8 @@ function init(){
     b.addEventListener("click",function(){S.hijriAdj=+b.getAttribute("data-adj"); saveState(); renderAll();});
   });
   $("#permBtn").addEventListener("click",function(){
+    var b=nativeBridge();
+    if(b){ try{ b.requestNotificationPermission(); setTimeout(updatePermStatus,1000); }catch(e){} return; }
     if(!("Notification" in window)){toast(t("notifBlocked"));return;}
     Notification.requestPermission().then(function(p){
       updatePermStatus();
@@ -3029,6 +3111,8 @@ function init(){
     });
   });
   $("#testNotifBtn").addEventListener("click",function(){
+    var b=nativeBridge();
+    if(b){ try{ b.testAzanNotification(); toast(t("testTitle")); }catch(e){} return; }
     if("Notification" in window&&Notification.permission==="default"){
       Notification.requestPermission().then(function(){updatePermStatus();});
     }
@@ -3093,6 +3177,10 @@ function init(){
   var fM=$("#fMembers");
   fM.addEventListener("input",function(){S.fitra.members=fM.value; saveState(); renderFitra();});
   renderFitra();
+  $("#nativeCompassBtn").addEventListener("click",function(){
+    var b=nativeBridge(); if(!b)return;
+    try{ var loc=curLoc(); b.openCompass(qiblaBearing(loc.lat,loc.lng)); }catch(e){}
+  });
   $("#compassBtn").addEventListener("click",function(){
     function start(){
       window.addEventListener("deviceorientation",onOrientation);
