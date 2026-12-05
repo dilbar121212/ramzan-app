@@ -726,9 +726,14 @@ tr.today td{background:#fdf6d8; font-weight:800}
   </div>
   <div class="card">
     <h2 data-i18n="azanReminder">اذان یاد دہانی</h2>
-    <div class="sub" data-i18n="reminderHelp">ہر نماز کے لیے الارم آن/آف کریں۔ وقت آنے پر نوٹیفکیشن اور نرم آواز ملے گی۔</div>
+    <div class="sub" data-i18n="reminderHelp">ہر نماز کے لیے الارم آن/آف کریں۔ وقت آنے پر پوری اذان کی آواز اور نوٹیفکیشن ملے گی۔</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px">
+      <div><div style="font-weight:700" data-i18n="azanVoice">اذان کی آواز</div><div class="sub" data-i18n="azanVoiceHelp">آن ہو تو اذان کے وقت پوری اذان بجے گی، بند ہو تو صرف نوٹیفکیشن ملے گی۔</div></div>
+      <label class="sw"><input type="checkbox" id="azanVoiceToggle" checked><span class="tr"></span></label>
+    </div>
     <div class="btnrow">
       <button class="btn" id="testNotifBtn" data-i18n="testNotif">ٹیسٹ نوٹیفکیشن</button>
+      <button class="btn gold" id="testAzanBtn" data-i18n="testAzan">ٹیسٹ اذان</button>
       <button class="btn ghost" id="permBtn" data-i18n="enableNotif">نوٹیفکیشن اجازت دیں</button>
     </div>
     <div class="sub mt8" id="permStatus"></div>
@@ -1083,7 +1088,7 @@ nextPrayer:"اگلی نماز",sehriEnds:"سحری ختم",iftarAt:"افطار",
 location:"مقام",searchCity:"شہر تلاش کریں",useGPS:"میری لوکیشن استعمال کریں",manualLatLng:"دستی عرض/طول",latitude:"عرض بلد (Latitude)",longitude:"طول بلد (Longitude)",apply:"لاگو کریں",
 calcMethod:"حساب کا طریقہ",asrSchool:"عصر کا طریقہ",shafi:"شافعی",hanafi:"حنفی",todayTimes:"آج کے اوقات",
 timesNote:"یہ اذان کا وقت ہے — نماز اس وقت سے شروع ہوتی ہے۔ اوقات حسابی ہیں، چند منٹ کا فرق ہو سکتا ہے — اپنی مسجد کے اعلان کردہ اوقات کو ترجیح دیں۔",
-azanReminder:"اذان یاد دہانی",reminderHelp:"ہر نماز کے لیے الارم آن/آف کریں۔ وقت آنے پر نوٹیفکیشن اور نرم آواز ملے گی۔",testNotif:"ٹیسٹ نوٹیفکیشن",enableNotif:"نوٹیفکیشن اجازت دیں",
+azanReminder:"اذان یاد دہانی",reminderHelp:"ہر نماز کے لیے الارم آن/آف کریں۔ وقت آنے پر پوری اذان کی آواز اور نوٹیفکیشن ملے گی۔",azanVoice:"اذان کی آواز",azanVoiceHelp:"آن ہو تو اذان کے وقت پوری اذان بجے گی، بند ہو تو صرف نوٹیفکیشن ملے گی۔",testAzan:"ٹیسٹ اذان",stopAzan:"اذان بند کریں",testNotif:"ٹیسٹ نوٹیفکیشن",enableNotif:"نوٹیفکیشن اجازت دیں",
 day:"دن",date:"تاریخ",sehri:"سحری",iftar:"افطار",ramadanNote:"یہ جدول آپ کے منتخب شہر کے لیے حسابی اوقات سے بنایا گیا ہے۔",
 distanceMakkah:"مکہ سے فاصلہ",kaabaLabel:"کعبہ — مکہ مکرمہ",fromCity:"مقام",liveCompass:"لائیو کمپاس چلائیں",qiblaNote:"فون کو ہموار سطح پر رکھیں اور آہستہ سے گھمائیں۔ دھات کی چیزوں سے دور رہیں۔",
 hijriSub:"اسلامی تاریخ — قمری کیلنڈر",hijriMethod:"ہجری تاریخ کا طریقہ",ummAlQura:"ام القریٰ (سعودی)",pakistan:"پاکستان (رویت ہلال)",hijriNote:"چاند دیکھنے پر منحصر ہونے کی وجہ سے ہجری تاریخ میں ایک دن کا فرق ہو سکتا ہے۔",
@@ -1117,7 +1122,7 @@ nextPrayer:"Next Prayer",sehriEnds:"Sehri Ends",iftarAt:"Iftar",todayHijri:"Toda
 location:"Location",searchCity:"Search city",useGPS:"Use My Location",manualLatLng:"Manual Lat / Lng",latitude:"Latitude",longitude:"Longitude",apply:"Apply",
 calcMethod:"Calculation Method",asrSchool:"Asr Method",shafi:"Shafi",hanafi:"Hanafi",todayTimes:"Today's Times",
 timesNote:"This is the Azan time — prayer starts at this time. Times are calculated and may differ by a few minutes — follow your local mosque's announced times.",
-azanReminder:"Azan Reminder",reminderHelp:"Turn the alarm on/off for each prayer. You will get a notification and a gentle chime at prayer time.",testNotif:"Test Notification",enableNotif:"Allow Notifications",
+azanReminder:"Azan Reminder",reminderHelp:"Turn the alarm on/off for each prayer. At prayer time you will hear the full azan voice and get a notification.",azanVoice:"Azan voice",azanVoiceHelp:"When on, the full azan plays at prayer time; when off, only a notification shows.",testAzan:"Test Azan",stopAzan:"Stop Azan",testNotif:"Test Notification",enableNotif:"Allow Notifications",
 day:"Day",date:"Date",sehri:"Sehri",iftar:"Iftar",ramadanNote:"This table is built from calculated times for your selected city.",
 distanceMakkah:"Distance to Makkah",kaabaLabel:"Kaaba — Makkah",fromCity:"Location",liveCompass:"Start Live Compass",qiblaNote:"Hold the phone flat and turn slowly. Keep away from metal objects.",
 hijriSub:"Islamic date — lunar calendar",hijriMethod:"Hijri Date Method",ummAlQura:"Umm al-Qura (Saudi)",pakistan:"Pakistan (Ruet-e-Hilal)",hijriNote:"The Hijri date can differ by a day depending on moon sighting.",
@@ -1723,6 +1728,7 @@ function compassDir(deg){
 /* ================= STATE ================= */
 var DEF={lang:"ur",cityId:"karachi",gps:null,methodSel:"auto",asr:2,hijriMethod:"uq",hijriAdj:0,prayed:{},qTheme:"modern",
   reminders:{fajr:true,dhuhr:true,asr:true,maghrib:true,isha:true},
+  azanVoice:true,
   tasbeeh:{dhikr:0,count:0,total:0,rounds:0,target:33},
   zakat:{cash:"",goldG:"",goldP:"",silverG:"",silverP:"",biz:"",debt:"",nisabAmt:""},
   fitra:{members:"",wheat:"",barley:"",dates:"",raisins:""}};
@@ -1987,9 +1993,10 @@ var azanSyncSig="";
 function syncAllNativeAzanAlarms(){
   var b=nativeBridge(); if(!b)return;
   var d=cityLocalDate(curLoc());
-  var sig=S.cityId+"|"+(S.gps?S.gps.lat+","+S.gps.lng:"")+"|"+curMethod()+"|"+S.asr+"|"+d.y+"-"+d.m+"-"+d.d+"|"+JSON.stringify(S.reminders);
+  var sig=S.cityId+"|"+(S.gps?S.gps.lat+","+S.gps.lng:"")+"|"+curMethod()+"|"+S.asr+"|"+d.y+"-"+d.m+"-"+d.d+"|"+JSON.stringify(S.reminders)+"|"+(S.azanVoice!==false);
   if(sig===azanSyncSig)return;
   azanSyncSig=sig;
+  try{if(b.setAzanVoice)b.setAzanVoice(S.azanVoice!==false);}catch(e){}
   ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(k){
     if(S.reminders[k]) syncNativeAzanAlarm(k,true);
   });
@@ -1999,11 +2006,11 @@ function updateAzanNativeNote(){
   var b=nativeBridge();
   var en=(S.lang==="en");
   if(!b){
-    el.textContent=en?"Azan alarms with sound + notification are available in the Android app.":"اذان کا الارم (آواز + نوٹیفکیشن) Android ایپ میں ملے گا۔";
+    el.textContent=en?"Azan alarms with full voice + notification are available in the Android app.":"اذان کا الارم (پوری اذان کی آواز + نوٹیفکیشن) Android ایپ میں ملے گا۔";
     return;
   }
   try{
-    var msg=en?"Android app: native Azan alarms are on — you will get a notification even when the app is closed.":"Android ایپ: نیٹو اذان الارم آن ہے — ایپ بند ہو تب بھی نوٹیفکیشن ملے گی۔";
+    var msg=en?"Android app: native Azan alarms are on — the full azan voice will play even when the app is closed.":"Android ایپ: نیٹو اذان الارم آن ہے — ایپ بند ہو تب بھی پوری اذان کی آواز بجے گی۔";
     if(!b.hasNotificationPermission()) msg+=" "+(en?"Notification permission is off — tap 'Allow notifications'.":"نوٹیفکیشن کی اجازت بند ہے — 'نوٹیفکیشن اجازت دیں' دبائیں۔");
     if(!b.canScheduleExactAlarms()) msg+=" "+(en?"Exact alarms are off — allow them in settings.":"عین وقت کا الارم بند ہے — سیٹنگز سے اجازت دیں۔");
     el.textContent=msg;
@@ -2408,7 +2415,7 @@ function updateAthanRecordBtn(){
   b.textContent=(done?"✓ ":"")+t("tapToRecord")+" — "+(athanKey?PRAYER_NAMES[athanKey][S.lang]:"");
   b.classList.toggle("done",done);
 }
-function closeAthan(){$("#athanOverlay").classList.remove("show");}
+function closeAthan(){$("#athanOverlay").classList.remove("show");stopAzanWeb();}
 /* ================= QURAN + AUDIO (streams from everyayah.com, online only) ================= */
 var qAudio=null, qPlaying=null, qAudioFailed=false;
 function pad3(n){return ("00"+n).slice(-3);}
@@ -3047,8 +3054,27 @@ function renderAll(){
   renderDiscover();
   updatePermStatus();
 }
-/* ================= NOTIFICATIONS + CHIME ================= */
+/* ================= NOTIFICATIONS + FULL AZAN VOICE ================= */
 var AC=null, firedToday={};
+/* Full Azan audio (azan.mp3, bundled with the app and the site).
+   In the Android app the native service plays it, so the page only
+   plays it when there is no native bridge (desktop browser). */
+var azanAudio=null;
+function playAzanWeb(){
+  if(S.azanVoice===false)return;
+  if(nativeBridge())return;
+  try{
+    if(!azanAudio){azanAudio=new Audio("azan.mp3");azanAudio.preload="auto";}
+    azanAudio.currentTime=0;
+    var p=azanAudio.play();
+    if(p&&p.catch)p.catch(function(){});
+  }catch(e){}
+}
+function stopAzanWeb(){
+  try{if(azanAudio){azanAudio.pause();azanAudio.currentTime=0;}}catch(e){}
+  try{var b=nativeBridge();if(b&&b.stopAzan)b.stopAzan();}catch(e){}
+}
+/* Short 3-note chime, used only by the tasbeeh round-done sound. */
 function chime(){
   try{
     AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -3070,7 +3096,7 @@ function showAzan(key,when){
   $("#azanBannerTitle").textContent=t("azanNow")+" — "+name;
   $("#azanBannerSub").textContent=fmtTime(when);
   $("#azanBanner").classList.add("show");
-  chime();
+  playAzanWeb();
   try{
     if("Notification" in window && Notification.permission==="granted"){
       new Notification(t("azanNow")+" — "+name,{body:fmtTime(when)});
@@ -3172,6 +3198,24 @@ function init(){
       toast(p==="granted"?t("notifOn"):t("notifDenied"));
     });
   });
+  /* Azan voice master switch: gates both the native Azan voice
+     (Android service) and the in-page Azan audio (browser). */
+  var avt=$("#azanVoiceToggle");
+  if(avt){
+    avt.checked=S.azanVoice!==false;
+    avt.addEventListener("change",function(){
+      S.azanVoice=avt.checked; saveState();
+      var b=nativeBridge();
+      if(b){try{if(b.setAzanVoice)b.setAzanVoice(avt.checked);}catch(e){}}
+      if(!avt.checked)stopAzanWeb();
+    });
+  }
+  $("#testAzanBtn").addEventListener("click",function(){
+    var b=nativeBridge();
+    if(b){ try{ if(b.testAzanSound)b.testAzanSound(); else b.testAzanNotification(); toast(t("testTitle")); }catch(e){} return; }
+    showAzan("fajr",dayCtx().times.fajr);
+    toast(t("testTitle"));
+  });
   $("#testNotifBtn").addEventListener("click",function(){
     var b=nativeBridge();
     if(b){ try{ b.testAzanNotification(); toast(t("testTitle")); }catch(e){} return; }
@@ -3181,7 +3225,7 @@ function init(){
     showAzan("fajr",dayCtx().times.fajr);
     toast(t("testTitle"));
   });
-  $("#azanBannerOk").addEventListener("click",function(){$("#azanBanner").classList.remove("show");});
+  $("#azanBannerOk").addEventListener("click",function(){$("#azanBanner").classList.remove("show");stopAzanWeb();});
   $("#athanFsBtn").addEventListener("click",function(){openAthan();});
   $("#athanClose").addEventListener("click",closeAthan);
   $("#athanRecord").addEventListener("click",function(){
